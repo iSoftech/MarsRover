@@ -36,36 +36,36 @@ class MarsRoverTest {
     @Test
     void test1_invalidGridSizeThrowsException() {
         assertThrows(InvalidGridSizeException.class,
-                () -> marsRover.findRoverCoordinates(0, 0, 0, 'N', "M"));
+                () -> marsRover.executeCommandAndFindRoverCoordinates(0, 0, 0, 'N', "M"));
     }
 
     @Test
     void test2_startingOutsideGridThrowsException() {
         assertThrows(InvalidStartingPositionException.class,
-                () -> marsRover.findRoverCoordinates(3, 3, 0, 'E', "M"));
+                () -> marsRover.executeCommandAndFindRoverCoordinates(3, 3, 0, 'E', "M"));
     }
 
     @Test
     void test3_invalidStartingDirectionThrowsException() {
         assertThrows(InvalidStartingDirectionException.class,
-                () -> marsRover.findRoverCoordinates(5, 0, 0, 'X', "M"));
+                () -> marsRover.executeCommandAndFindRoverCoordinates(5, 0, 0, 'X', "M"));
     }
 
     @Test
     void test4_invalidCommandThrowsException() {
         assertThrows(InvalidRoverCommandException.class,
-                () -> marsRover.findRoverCoordinates(5, 0, 0, 'N', "MXM"));
+                () -> marsRover.executeCommandAndFindRoverCoordinates(5, 0, 0, 'N', "MXM"));
     }
 
     @ParameterizedTest
     @MethodSource("provideRoverScenarios")
-    void test5_findRoverCoordinates_combinedScenarios(int gridSize,
-                                                             int startX,
-                                                             int startY,
-                                                             char startDirection,
-                                                             String command,
-                                                             String expectedPosition) {
-        Rover rover = marsRover.findRoverCoordinates(gridSize, startX, startY, startDirection, command);
+    void test5_executeCommandAndFindRoverCoordinates_combinedScenarios(int gridSize,
+                                                                       int startX,
+                                                                       int startY,
+                                                                       char startDirection,
+                                                                       String command,
+                                                                       String expectedPosition) {
+        Rover rover = marsRover.executeCommandAndFindRoverCoordinates(gridSize, startX, startY, startDirection, command);
         assertNotNull(rover);
         assertEquals(expectedPosition, rover.getCurrentPosition());
         System.out.println("test5_findRoverCoordinates_combinedScenarios: Rover Position -> " + rover.getCurrentPosition());
@@ -81,7 +81,7 @@ class MarsRoverTest {
 
     @Test
     void test6_rotationOnlyShouldReturnToSameDirectionAfterFullCycle() {
-        Rover rover = marsRover.findRoverCoordinates(5, 2, 2, 'N', "RRRR");
+        Rover rover = marsRover.executeCommandAndFindRoverCoordinates(5, 2, 2, 'N', "RRRR");
         assertNotNull(rover);
         assertEquals("[2, 2, N]", rover.getCurrentPosition());
         System.out.println("test8_rotationOnlyShouldReturnToSameDirectionAfterFullCycle: Rover Position -> " + rover.getCurrentPosition());
@@ -89,7 +89,7 @@ class MarsRoverTest {
 
     @Test
     void test7_movementBlockedAtEasternBoundary() {
-        Rover rover = marsRover.findRoverCoordinates(3, 2, 1, 'E', "M");
+        Rover rover = marsRover.executeCommandAndFindRoverCoordinates(3, 2, 1, 'E', "M");
         assertNotNull(rover);
         assertEquals("[2, 1, E]", rover.getCurrentPosition());
         System.out.println("test9_movementBlockedAtEasternBoundary: Rover Position -> " + rover.getCurrentPosition());
@@ -97,7 +97,7 @@ class MarsRoverTest {
 
     @Test
     void test8_movementBlockedAtNorthernBoundary() {
-        Rover rover = marsRover.findRoverCoordinates(3, 0, 2, 'N', "M");
+        Rover rover = marsRover.executeCommandAndFindRoverCoordinates(3, 0, 2, 'N', "M");
         assertNotNull(rover);
         assertEquals("[0, 2, N]", rover.getCurrentPosition());
         System.out.println("test10_movementBlockedAtNorthernBoundary: Rover Position -> " + rover.getCurrentPosition());

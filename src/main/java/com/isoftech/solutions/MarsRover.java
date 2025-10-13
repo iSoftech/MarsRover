@@ -18,8 +18,19 @@ import java.util.Objects;
  */
 public class MarsRover {
 
-    public Rover findRoverCoordinates(int gridSize, int startX, int startY, char startDirection, String roverCommand) {
+    /**
+     * Executes the move command and finds the final rover coordinates if the given inputs are valid
+     *
+     * @param gridSize - the plateau grid size where the Rover is expected to move around
+     * @param startX - the starting 'X' position of the Rover in the X,Y grid
+     * @param startY - the starting 'Y' position of the Rover in the X,Y grid
+     * @param startDirection - the starting direction of the Rover in the X,Y grid
+     * @param roverCommand - the series of command for the Rover to move around
+     * @return - the Rover object with new coordinates and direction of the Rover after successfully executing the command
+     */
+    public Rover executeCommandAndFindRoverCoordinates(int gridSize, int startX, int startY, char startDirection, String roverCommand) {
         validateInputAndThrow(gridSize, startX, startY, startDirection, roverCommand);
+
         int x = startX;
         int y = startY;
         char direction = String.valueOf(startDirection).toUpperCase().charAt(0);
@@ -42,6 +53,12 @@ public class MarsRover {
         return Rover.builder().xPosition(x).yPosition(y).lastFacingDirection(direction).build();
     }
 
+    /**
+     * Rotates the direction of the Rover from its current direction to 90 degree Left while maintaining its position in the grid
+     *
+     * @param direction - the current direction rover is facing towards
+     * @return - the new direction
+     */
     private char turnLeft(char direction) {
         return switch (direction) {
             case 'N' -> 'W';
@@ -52,6 +69,12 @@ public class MarsRover {
         };
     }
 
+    /**
+     * Rotates the direction of the Rover from its current direction to 90 degree Right while maintaining its position in the grid
+     *
+     * @param direction - the current direction rover is facing towards
+     * @return - the new direction
+     */
     private char turnRight(char direction) {
         return switch (direction) {
             case 'N' -> 'E';
@@ -62,6 +85,12 @@ public class MarsRover {
         };
     }
 
+    /**
+     * Validates if the given command contains the valid values
+     *
+     * @param roverCommand - the given move commands for the Rover to move
+     * @return - true or false based on the validation
+     */
     private boolean hasValidRoverCommand(String roverCommand) {
         List<String> validRoverCommands = List.of("M", "L", "R");
         for (char command : roverCommand.toCharArray()) {
@@ -72,6 +101,15 @@ public class MarsRover {
         return true;
     }
 
+    /**
+     * Validates and throws any exception if the input given is not valid
+     *
+     * @param gridSize - the plateau grid size where the Rover is expected to move around
+     * @param startX - the starting 'X' position of the Rover in the X,Y grid
+     * @param startY - the starting 'Y' position of the Rover in the X,Y grid
+     * @param startDirection - the starting direction of the Rover in the X,Y grid
+     * @param roverCommand - the series of command for the Rover to move around
+     */
     private void validateInputAndThrow(int gridSize, int startX, int startY, char startDirection, String roverCommand) {
         if (gridSize <= 0) {
             throw new InvalidGridSizeException("Invalid Grid Size! Grid size must be 2 or more");
